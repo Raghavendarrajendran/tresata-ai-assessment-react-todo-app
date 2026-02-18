@@ -1,0 +1,10 @@
+.task-list {
+  min-height: 100vh;
+  background-color: var(--background-gray);
+  padding-bottom: 100px;
+}
+
+.task-list-content {
+  display: flex;
+  flex-direction: column;
+}
