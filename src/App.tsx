@@ -6,6 +6,7 @@ import { TaskList } from "./components/TaskList";
 import { AddTaskForm } from "./components/AddTaskForm";
 import { EditTaskForm } from "./components/EditTaskForm";
 import { FloatingActionButton } from "./components/FloatingActionButton";
+import { PortfolioBadge } from "./components/PortfolioBadge";
 import { FilterType } from "./components/FilterBar";
 import "./styles/App.css";
 
@@ -139,6 +140,7 @@ function App() {
         onFilterChange={setActiveFilter}
       />
       <FloatingActionButton onClick={() => setCurrentView("add")} />
+      {currentView === "list" && <PortfolioBadge />}
     </div>
   );
 }

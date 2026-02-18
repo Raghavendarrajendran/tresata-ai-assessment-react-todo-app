@@ -5,6 +5,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  position: relative;
 }
 
 .header-back {
@@ -25,4 +26,54 @@
   font-size: 18px;
   font-weight: 700;
   margin: 0;
+  flex: 1;
+}
+
+.header-portfolio-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--white);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.header-portfolio-link:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.header-portfolio-link:active {
+  transform: translateY(0);
+}
+
+.header-portfolio-link svg {
+  transition: transform 0.3s ease;
+}
+
+.header-portfolio-link:hover svg {
+  transform: rotate(15deg) scale(1.1);
+}
+
+.header-portfolio-text {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 480px) {
+  .header-portfolio-text {
+    display: none;
+  }
+  
+  .header-portfolio-link {
+    padding: 8px 12px;
+  }
 }

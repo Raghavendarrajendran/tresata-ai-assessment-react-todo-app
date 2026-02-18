@@ -1,0 +1,130 @@
+.portfolio-badge {
+  position: fixed;
+  bottom: 100px;
+  right: 24px;
+  z-index: 99;
+  animation: slideInRight 0.5s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.portfolio-badge-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--primary-blue) 0%, #003d82 100%);
+  color: var(--white);
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 86, 179, 0.4);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-badge-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.portfolio-badge-link:hover::before {
+  left: 100%;
+}
+
+.portfolio-badge-link:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0, 86, 179, 0.5);
+}
+
+.portfolio-badge-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.portfolio-badge-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.portfolio-badge-label {
+  font-size: 11px;
+  opacity: 0.9;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.portfolio-badge-name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.portfolio-badge-arrow {
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.portfolio-badge-link:hover .portfolio-badge-arrow {
+  transform: translateX(4px);
+}
+
+.portfolio-badge-close {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--primary-blue);
+  transition: all 0.2s ease;
+  z-index: 1;
+}
+
+.portfolio-badge-close:hover {
+  background-color: var(--white);
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .portfolio-badge {
+    bottom: 90px;
+    right: 16px;
+  }
+  
+  .portfolio-badge-link {
+    padding: 10px 16px;
+  }
+  
+  .portfolio-badge-name {
+    font-size: 13px;
+  }
+  
+  .portfolio-badge-label {
+    font-size: 10px;
+  }
+}
